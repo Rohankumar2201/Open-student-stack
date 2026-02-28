@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenStudentStack</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">OpenStudent<span>Stack</span></div>
+    <ul class="nav-links">
+      <li><a href="#resources">Resources</a></li>
+      <li><a href="#readme">README Gen</a></li>
+      <li><a href="#contribute">Contribute</a></li>
+      <li><a href="https://github.com" target="_blank">GitHub ↗</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-grid"></div>
+    <div class="hero-eyebrow">Open Source · Community Driven · Free Forever</div>
+    <h1>The Free Stack<br /><span class="line2">for Students.</span></h1>
+    <p class="hero-desc">
+      Stop wasting hours hunting for learning resources. OpenStudentStack curates verified free
+      courses, tools, internships, and hackathons — all in one place.
+    </p>
+    <div class="hero-ctas">
+      <a href="#resources" class="btn btn-primary">Browse Resources</a>
+      <a href="#readme" class="btn btn-ghost">README Generator</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num" id="countResources">50+</div>
+        <div class="stat-label">Curated Resources</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Free &amp; Verified</div>
+      </div>
+      <div>
+        <div class="stat-num">OSS</div>
+        <div class="stat-label">Open Source</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESOURCES -->
+  <section id="resources">
+    <div class="section-header fade-up">
+      <div class="section-tag">Resource Directory</div>
+      <h2 class="section-title">Everything you need,<br />curated and verified.</h2>
+    </div>
+
+    <div class="search-wrap fade-up">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="searchInput" placeholder="Search courses, tools, internships..." />
+    </div>
+
+    <div class="filters fade-up" id="filterBtns">
+      <button class="filter-btn active" data-cat="all">All</button>
+      <button class="filter-btn" data-cat="coding">Coding</button>
+      <button class="filter-btn" data-cat="ai">AI / ML</button>
+      <button class="filter-btn" data-cat="ece">ECE</button>
+      <button class="filter-btn" data-cat="design">Design</button>
+      <button class="filter-btn" data-cat="tools">Tools</button>
+      <button class="filter-btn" data-cat="internship">Internships</button>
+      <button class="filter-btn" data-cat="hackathon">Hackathons</button>
+    </div>
+
+    <div class="resource-grid" id="resourceGrid"></div>
+  </section>
+
+  <!-- README GENERATOR -->
+  <section id="readme">
+    <div class="section-header fade-up">
+      <div class="section-tag">README Generator</div>
+      <h2 class="section-title">Ship clean docs,<br />from day one.</h2>
+    </div>
+
+    <div class="readme-layout fade-up">
+      <div class="readme-form">
+
+        <div class="form-group">
+          <label>Project Name *</label>
+          <input type="text" id="projName" placeholder="my-awesome-project" />
+        </div>
+
+        <div class="form-group">
+          <label>Short Description *</label>
+          <textarea id="projDesc" placeholder="A brief description of what your project does..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Tech Stack — press Enter to add</label>
+          <div class="tech-input-wrap">
+            <input type="text" id="techInput" placeholder="e.g. React, Node.js, MongoDB" />
+            <div class="tech-tags" id="techTags"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Installation Steps</label>
+          <div id="installSteps">
+            <div class="install-step">
+              <span class="step-num">1.</span>
+              <input type="text" placeholder="e.g. git clone https://github.com/user/repo" />
+            </div>
+            <div class="install-step">
+              <span class="step-num">2.</span>
+              <input type="text" placeholder="e.g. cd my-awesome-project" />
+            </div>
+            <div class="install-step">
+              <span class="step-num">3.</span>
+              <input type="text" placeholder="e.g. npm install" />
+            </div>
+          </div>
+          <button class="add-step-btn" id="addStepBtn">+ Add Step</button>
+        </div>
+
+        <div class="form-group">
+          <label>License</label>
+          <select id="projLicense">
+            <option value="MIT">MIT</option>
+            <option value="Apache-2.0">Apache 2.0</option>
+            <option value="GPL-3.0">GPL-3.0</option>
+            <option value="BSD-3-Clause">BSD 3-Clause</option>
+            <option value="Unlicense">The Unlicense</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>GitHub Username (optional)</label>
+          <input type="text" id="projGithub" placeholder="octocat" />
+        </div>
+
+        <button class="btn btn-primary" id="generateBtn" style="width:100%;margin-top:0.5rem;">
+          Generate README →
+        </button>
+      </div>
+
+      <div class="readme-preview">
+        <div class="preview-label">
+          <span>// preview</span>
+          <button class="copy-btn" id="copyBtn">Copy Markdown</button>
+        </div>
+        <pre class="preview-code" id="previewCode">Fill in the form and click generate...</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTRIBUTE -->
+  <section id="contribute">
+    <div class="section-header fade-up">
+      <div class="section-tag">Open Contribution</div>
+      <h2 class="section-title">Built by students,<br />for students.</h2>
+    </div>
+
+    <p class="fade-up" style="font-family:var(--mono);font-size:0.8rem;color:var(--muted);max-width:60ch;line-height:1.8;">
+      Found a great resource? Know a better tool? Submit a Pull Request and help thousands of
+      students discover it. All contributions are welcome.
+    </p>
+
+    <div class="contribute-grid fade-up">
+      <div class="contribute-card">
+        <div class="step-big">01</div>
+        <h3>Fork the Repo</h3>
+        <p>Head to GitHub and fork the OpenStudentStack repository to your account. Clone it locally with <code>git clone</code>.</p>
+      </div>
+      <div class="contribute-card">
+        <div class="step-big">02</div>
+        <h3>Add a Resource</h3>
+        <p>Open <code>data/resources.json</code> and add your entry following the schema. Include name, URL, category, and a brief description.</p>
+      </div>
+      <div class="contribute-card">
+        <div class="step-big">03</div>
+        <h3>Submit a PR</h3>
+        <p>Push your changes and open a Pull Request. A maintainer will review and merge it. Your resource goes live within 24 hours.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:2rem;text-align:center;" class="fade-up">
+      <a href="https://github.com" target="_blank" class="btn btn-primary">View on GitHub →</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="nav-logo">OpenStudent<span>Stack</span></div>
+    <p>Open Source under <a href="#">MIT License</a> · Made with ❤️ by students</p>
+    <p style="font-family:var(--mono);font-size:0.65rem;color:var(--muted);">
+      Contribute on <a href="https://github.com" target="_blank">GitHub ↗</a>
+    </p>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">Copied to clipboard!</div>
+
+  <!-- JS FILES — order matters! data.js first, then the rest -->
+  <script src="js/data.js"></script>
+  <script src="js/resources.js"></script>
+  <script src="js/readme-gen.js"></script>
+
+</body>
+</html>
