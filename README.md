@@ -33,13 +33,12 @@ OpenStudentStack/
 
 ## Running Locally
 
-No build tools needed. Just open `index.html` in your browser.
+
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/OpenStudentStack
+git clone https://github.com/Rohankumar2201/OpenStudentStack
 cd OpenStudentStack
-# open index.html in your browser
-# or use Live Server extension in VS Code
+
 ```
 
 ## Contributing
